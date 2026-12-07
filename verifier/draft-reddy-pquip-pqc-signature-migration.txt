@@ -5,10 +5,10 @@
 PQUIP                                                           T. Reddy
 Internet-Draft                                                     Nokia
 Intended status: Informational                                   D. Wing
-Expires: 21 April 2026                                            Citrix
+Expires: 10 June 2027                                             Citrix
                                                             Y. Rosomakho
                                                                  Zscaler
-                                                         18 October 2025
+                                                         7 December 2026
 
 
     Guidance for Migration to Composite, Dual, or PQC Authentication
@@ -52,11 +52,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 21 April 2026.
+   This Internet-Draft will expire on 10 June 2027.
 
 Copyright Notice
 
-   Copyright (c) 2025 IETF Trust and the persons identified as the
+   Copyright (c) 2026 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -116,6 +116,8 @@ Table of Contents
    immediate.  In the meantime, protocols need to ensure that
    authentication mechanisms remain secure against both classical and
    quantum adversaries.
+
+   A verifier has been published ([verify-DSA], [verify-Ed]).
 
    For data authentication, the primary concern is that adversaries who
    obtain a CRQC will be able to forge digital signatures produced by
@@ -899,8 +901,9 @@ Table of Contents
 
 13.  Acknowledgments
 
-   Thanks to Martin McGrath, Suresh P.  Nair, Eric Rescorla, and German
-   Peinado for the detailed review.
+   Thanks to Martin McGrath, Suresh P. Nair, Eric Rescorla, and German
+   Peinado for the detailed review.  Thanks to Guigui Wang for multi-
+   tree certificate verifiers.
 
 14.  References
 
@@ -908,11 +911,12 @@ Table of Contents
 
    [COMPOSITE-ML-DSA]
               Ounsworth, M., Gray, J., Pala, M., Klaußner, J., and S.
-              Fluhrer, "Composite ML-DSA for use in X.509 Public Key
+              Fluhrer, "Composite Module-Lattice-Based Digital Signature
+              Algorithm (ML-DSA) for use in X.509 Public Key
               Infrastructure", Work in Progress, Internet-Draft, draft-
-              ietf-lamps-pq-composite-sigs-12, 10 October 2025,
+              ietf-lamps-pq-composite-sigs-19, 21 April 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
-              pq-composite-sigs-12>.
+              pq-composite-sigs-19>.
 
    [HYBRID-SPECTRUMS]
               Bindel, N., Hale, B., Connolly, D., and F. D, "Hybrid
@@ -924,47 +928,48 @@ Table of Contents
    [I-D.ietf-cose-dilithium]
               Prorock, M. and O. Steele, "ML-DSA for JOSE and COSE",
               Work in Progress, Internet-Draft, draft-ietf-cose-
-              dilithium-10, 14 October 2025,
+              dilithium-11, 15 November 2025,
               <https://datatracker.ietf.org/doc/html/draft-ietf-cose-
-              dilithium-10>.
+              dilithium-11>.
 
    [I-D.ietf-ipsecme-ikev2-pqc-auth]
               Reddy.K, T., Smyslov, V., and S. Fluhrer, "Signature
               Authentication in the Internet Key Exchange Version 2
               (IKEv2) using PQC", Work in Progress, Internet-Draft,
-              draft-ietf-ipsecme-ikev2-pqc-auth-05, 16 October 2025,
+              draft-ietf-ipsecme-ikev2-pqc-auth-12, 20 August 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-ipsecme-
-              ikev2-pqc-auth-05>.
+              ikev2-pqc-auth-12>.
 
    [I-D.ietf-lamps-pq-composite-sigs]
               Ounsworth, M., Gray, J., Pala, M., Klaußner, J., and S.
-              Fluhrer, "Composite ML-DSA for use in X.509 Public Key
+              Fluhrer, "Composite Module-Lattice-Based Digital Signature
+              Algorithm (ML-DSA) for use in X.509 Public Key
               Infrastructure", Work in Progress, Internet-Draft, draft-
-              ietf-lamps-pq-composite-sigs-12, 10 October 2025,
+              ietf-lamps-pq-composite-sigs-19, 21 April 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
-              pq-composite-sigs-12>.
+              pq-composite-sigs-19>.
 
    [I-D.ietf-pquip-pqc-hsm-constrained]
               Reddy.K, T., Wing, D., S, B., and K. Kwiatkowski,
               "Adapting Constrained Devices for Post-Quantum
               Cryptography", Work in Progress, Internet-Draft, draft-
-              ietf-pquip-pqc-hsm-constrained-01, 4 July 2025,
+              ietf-pquip-pqc-hsm-constrained-12, 15 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-pquip-
-              pqc-hsm-constrained-01>.
+              pqc-hsm-constrained-12>.
 
    [I-D.ietf-tls-mldsa]
               Hollebeek, T., Schmieg, S., and B. Westerbaan, "Use of ML-
               DSA in TLS 1.3", Work in Progress, Internet-Draft, draft-
-              ietf-tls-mldsa-01, 26 September 2025,
+              ietf-tls-mldsa-06, 11 September 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-tls-
-              mldsa-01>.
+              mldsa-06>.
 
    [I-D.ietf-tls-trust-anchor-ids]
               Beck, B., Benjamin, D., O'Brien, D., and K. Nekritz, "TLS
               Trust Anchor Identifiers", Work in Progress, Internet-
-              Draft, draft-ietf-tls-trust-anchor-ids-02, 15 September
-              2025, <https://datatracker.ietf.org/doc/html/draft-ietf-
-              tls-trust-anchor-ids-02>.
+              Draft, draft-ietf-tls-trust-anchor-ids-08, 2 December
+              2026, <https://datatracker.ietf.org/doc/html/draft-ietf-
+              tls-trust-anchor-ids-08>.
 
    [ML-DSA]   Massimo, J., Kampanakis, P., Turner, S., and B.
               Westerbaan, "Internet X.509 Public Key Infrastructure -
@@ -977,9 +982,9 @@ Table of Contents
    [PQCHC]    Reddy.K, T., Gray, J., and Y. Sheffer, "X.509 Extensions
               for PQC or Composite Certificate Hosting Continuity", Work
               in Progress, Internet-Draft, draft-reddy-lamps-x509-pq-
-              commit-00, 12 October 2025,
+              commit-01, 25 February 2026,
               <https://datatracker.ietf.org/doc/html/draft-reddy-lamps-
-              x509-pq-commit-00>.
+              x509-pq-commit-01>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1033,9 +1038,9 @@ Table of Contents
               Traditional (PQ/T) Hybrid PKI Authentication in the
               Internet Key Exchange Version 2 (IKEv2)", Work in
               Progress, Internet-Draft, draft-hu-ipsecme-pqt-hybrid-
-              auth-02, 1 May 2025,
+              auth-05, 26 June 2026,
               <https://datatracker.ietf.org/doc/html/draft-hu-ipsecme-
-              pqt-hybrid-auth-02>.
+              pqt-hybrid-auth-05>.
 
    [I-D.ietf-pquip-pqc-engineers]
               Banerjee, A., Reddy.K, T., Schoinianakis, D., Hollebeek,
@@ -1072,25 +1077,26 @@ Table of Contents
               Prabel, L., Shuzhou, S., Gray, J., and T. Reddy.K, "PQ/T
               Hybrid Composite Signatures for JOSE and COSE", Work in
               Progress, Internet-Draft, draft-prabel-jose-pq-composite-
-              sigs-04, 22 August 2025,
+              sigs-05, 1 December 2025,
               <https://datatracker.ietf.org/doc/html/draft-prabel-jose-
-              pq-composite-sigs-04>.
+              pq-composite-sigs-05>.
 
    [I-D.reddy-tls-composite-mldsa]
-              Reddy.K, T., Hollebeek, T., Gray, J., and S. Fluhrer, "Use
-              of Composite ML-DSA in TLS 1.3", Work in Progress,
-              Internet-Draft, draft-reddy-tls-composite-mldsa-05, 4 July
-              2025, <https://datatracker.ietf.org/doc/html/draft-reddy-
-              tls-composite-mldsa-05>.
+              Reddy.K, T., Hollebeek, T., Gray, J., Fluhrer, S., and D.
+              Van Geest, "Use of Composite ML-DSA in TLS 1.3", Work in
+              Progress, Internet-Draft, draft-reddy-tls-composite-mldsa-
+              12, 31 August 2026,
+              <https://datatracker.ietf.org/doc/html/draft-reddy-tls-
+              composite-mldsa-12>.
 
    [I-D.yusef-tls-pqt-dual-certs]
-              Shekh-Yusef, R., Tschofenig, H., Ounsworth, M., Sheffer,
-              Y., Reddy.K, T., and Y. Rosomakho, "Post-Quantum
-              Traditional (PQ/T) Hybrid Authentication with Dual
-              Certificates in TLS 1.3", Work in Progress, Internet-
-              Draft, draft-yusef-tls-pqt-dual-certs-00, 18 June 2025,
+              Shekh-Yusef, R., Reddy.K, T., Tschofenig, H., Ounsworth,
+              M., and Y. Rosomakho, "Post-Quantum Traditional (PQ/T)
+              Hybrid Authentication with Dual Certificates in TLS 1.3",
+              Work in Progress, Internet-Draft, draft-yusef-tls-pqt-
+              dual-certs-03, 3 July 2026,
               <https://datatracker.ietf.org/doc/html/draft-yusef-tls-
-              pqt-dual-certs-00>.
+              pqt-dual-certs-03>.
 
    [IKEv2]    Kaufman, C., Hoffman, P., Nir, Y., and P. Eronen,
               "Internet Key Exchange Protocol Version 2 (IKEv2)",
@@ -1102,17 +1108,17 @@ Table of Contents
               Traditional (PQ/T) Hybrid PKI Authentication in the
               Internet Key Exchange Version 2 (IKEv2)", Work in
               Progress, Internet-Draft, draft-hu-ipsecme-pqt-hybrid-
-              auth-02, 1 May 2025,
+              auth-05, 26 June 2026,
               <https://datatracker.ietf.org/doc/html/draft-hu-ipsecme-
-              pqt-hybrid-auth-02>.
+              pqt-hybrid-auth-05>.
 
    [JOSE-COSE-COMPOSITE-ML-DSA]
               Prabel, L., Shuzhou, S., Gray, J., and T. Reddy.K, "PQ/T
               Hybrid Composite Signatures for JOSE and COSE", Work in
               Progress, Internet-Draft, draft-prabel-jose-pq-composite-
-              sigs-04, 22 August 2025,
+              sigs-05, 1 December 2025,
               <https://datatracker.ietf.org/doc/html/draft-prabel-jose-
-              pq-composite-sigs-04>.
+              pq-composite-sigs-05>.
 
    [PQC-ENGINEERS]
               Banerjee, A., Reddy.K, T., Schoinianakis, D., Hollebeek,
@@ -1128,14 +1134,31 @@ Table of Contents
               Protocol", RFC 9763, DOI 10.17487/RFC9763, June 2025,
               <https://www.rfc-editor.org/rfc/rfc9763>.
 
-   [TLS]      "*** BROKEN REFERENCE ***".
+   [TLS]      Rescorla, E., "The Transport Layer Security (TLS) Protocol
+              Version 1.3", RFC 9846, DOI 10.17487/RFC9846, July 2026,
+              <https://www.rfc-editor.org/rfc/rfc9846>.
 
    [TLS-COMPOSITE-ML-DSA]
-              Reddy.K, T., Hollebeek, T., Gray, J., and S. Fluhrer, "Use
-              of Composite ML-DSA in TLS 1.3", Work in Progress,
-              Internet-Draft, draft-reddy-tls-composite-mldsa-05, 4 July
-              2025, <https://datatracker.ietf.org/doc/html/draft-reddy-
-              tls-composite-mldsa-05>.
+              Reddy.K, T., Hollebeek, T., Gray, J., Fluhrer, S., and D.
+              Van Geest, "Use of Composite ML-DSA in TLS 1.3", Work in
+              Progress, Internet-Draft, draft-reddy-tls-composite-mldsa-
+              12, 31 August 2026,
+              <https://datatracker.ietf.org/doc/html/draft-reddy-tls-
+              composite-mldsa-12>.
+
+   [verify-DSA]
+              Wang, G., "PQC Verifier-Divergence Corpus v0.2 (ML-DSA-
+              44/65/87 + SLH-DSA-SHA2-128s, OpenSSL 3.5.7 x @noble/post-
+              quantum, 3450-case fail-closed consistency baseline +
+              census signing corpus)", DOI 10.5281/zenodo.24777673,
+              December 2026, <https://doi.org/10.5281/zenodo.24777673>.
+
+   [verify-Ed]
+              Wang, G., "Ed25519 Verifier Divergence — Fixed Vector
+              Reproduction Dataset (small-order acceptance matrix,
+              independently verified 2026-11-28)",
+              DOI 10.5281/zenodo.24618873, December 2026,
+              <https://doi.org/10.5281/zenodo.24618873>.
 
 Authors' Addresses
 
