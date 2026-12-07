@@ -51,6 +51,30 @@ normative:
 
 
 informative:
+  verify-DSA:
+    title: "PQC Verifier-Divergence Corpus v0.2 (ML-DSA-44/65/87 + SLH-DSA-SHA2-128s, OpenSSL 3.5.7 x @noble/post-quantum, 3450-case fail-closed consistency baseline + census signing corpus)"
+    seriesinfo:
+      DOI: 10.5281/zenodo.24777673
+    date: 2026-12
+    author:
+      -
+        ins: G. Wang
+        name: Guigui Wang
+        org: Correctover
+
+  verify-Ed:
+    title: "Ed25519 Verifier Divergence — Fixed Vector Reproduction Dataset (small-order acceptance matrix, independently verified 2026-11-28)"
+    seriesinfo:
+      DOI: 10.5281/zenodo.24618873
+    date: 2026-12
+    author:
+      -
+        ins: G. Wang
+        name: Guigui Wang
+        org: Correctover
+
+
+
 
 --- abstract
 
@@ -74,6 +98,10 @@ cryptography (ECC). Post-quantum algorithms are being standardized by NIST
 and other bodies, but migration is not immediate. In the meantime, protocols
 need to ensure that authentication mechanisms remain secure against both
 classical and quantum adversaries.
+
+A verifier has been published ({{verify-DSA}}, {{verify-Ed}}).
+
+
 
 For data authentication, the primary concern is that adversaries who obtain a
 CRQC will be able to forge digital signatures produced by traditional
@@ -169,7 +197,7 @@ post-quantum (PQC) signatures.  Doing so entails ecosystem-wide upgrades across:
   Trusted Platform Modules (TPMs);
 * Public Key Infrastructure (PKI): Certification Authorities (CAs),
   intermediate CAs, and trust anchors;
-* Dependent protocols: TLS ({{?TLS=I-D.ietf-tlsrfc8446bis}}, {{?DTLS=RFC9147}}), {{?IKEv2=RFC5996}}, and JOSE/COSE.
+* Dependent protocols: TLS ({{?TLS=RFC9846}}, {{?DTLS=RFC9147}}), {{?IKEv2=RFC5996}}, and JOSE/COSE.
 
 Because these transitions require years of planning, coordination, and
 investment, preparations must begin well before a CRQC is publicly known.
@@ -308,7 +336,7 @@ composite set.
 The dual-certificate model increases protocol overhead, since both
 certificate chains and signatures must be transmitted and validated.
 Protocols that traditionally authenticate a single certificate chain,
-such as {{?TLS=I-D.ietf-tlsrfc8446bis}} and {{?IKEv2=RFC5996}}, require
+such as {{?TLS=RFC9846}} and {{?IKEv2=RFC5996}}, require
 extensions to support validation of two end-entity certificates and to
 ensure that both are cryptographically bound to the same identity.
 This adds implementation complexity and may increase handshake latency.
@@ -531,7 +559,7 @@ issuing or presenting traditional-only certificates.
 During coexistence, endpoints must be able to discover which
 authentication mechanisms the peer supports. In most protocols, this is
 achieved through existing negotiation mechanisms such as, the
-`signature_algorithms` extension in {{?TLS=RFC8446}}. Clients
+`signature_algorithms` extension in {{?TLS=RFC9846}}. Clients
 advertise their supported algorithms and certificate types, and servers
 select the strongest mutually supported option or fail authentication if
 no common algorithm is found.
@@ -794,4 +822,6 @@ This document has no IANA actions.
 # Acknowledgments
 
 Thanks to Martin McGrath, Suresh P.&nbsp;Nair, Eric Rescorla, and German Peinado for the detailed review.
+Thanks to Guigui Wang for multi-tree certificate verifiers.
+
 
